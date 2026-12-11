@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Swingset">
+<meta name="theme-color" content="#121419">
+<title>Swingset</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css?v=1.2.4-34e9b66-45d04f">
+</head>
+<body>
+<!-- start-up -->
+<div id="boot" class="screen">
+  <div class="boot-card">
+    <img src="icons/icon-192.png" alt="" class="boot-logo">
+    <h1>Swingset</h1>
+    <p class="tagline">Your rhythm section, ready when you are.</p>
+    <div class="boot-bar"><div id="boot-fill"></div></div>
+    <p id="boot-msg">Starting…</p>
+  </div>
+</div>
+
+<!-- library -->
+<div id="library" class="screen hidden">
+  <header class="topbar">
+    <div class="brand"><img src="icons/icon-192.png" alt=""><span>Swingset</span></div>
+    <input id="search" type="search" placeholder="Search songs, composers, styles" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button id="fav-filter" class="chip" aria-pressed="false" title="Favorites only">★</button>
+    <button id="lib-back" class="btn hidden">Back to song</button>
+    <button id="help-btn-lib" class="btn help-btn" title="Help" aria-label="Help">?</button>
+    <button id="export-btn" class="btn" title="Save every song in one zip (Swingset-Library.zip)">Export…</button>
+    <label class="btn primary" id="import-btn">Import…<input id="import-input" type="file" multiple hidden></label>
+  </header>
+  <div id="lib-count" class="lib-count"></div>
+  <ul id="songs" class="songs"></ul>
+  <div id="lib-empty" class="empty hidden">
+    <h2>Your library is empty</h2>
+    <p>Tap <b>Import…</b> and choose <b>Swingset-Library.zip</b> (or one or more <b>.swing</b> songs) from Files,
+      iCloud Drive or OneDrive. Your songs are stored on this device only.</p>
+    <p class="empty-links"><button id="empty-tour" class="btn">Take the tour</button>
+      <button id="empty-help" class="btn">Where do my songs come from?</button></p>
+  </div>
+</div>
+
+<!-- song -->
+<div id="song" class="screen hidden">
+  <header class="topbar">
+    <button id="to-library" class="btn">‹ Library</button>
+    <div class="song-title"><span id="song-name"></span><span id="song-meta" class="muted"></span></div>
+    <label class="toggle"><input type="checkbox" id="numerals" checked><span>Analysis</span></label>
+    <label class="toggle" id="lyrics-wrap"><input type="checkbox" id="lyrics" checked><span>Lyrics</span></label>
+    <button id="band-btn" class="btn">The Band</button>
+    <button id="panel-btn" class="btn" aria-pressed="true" title="Arrangement and mixer">⚙︎</button>
+    <button id="help-btn" class="btn help-btn" title="Help" aria-label="Help">?</button>
+  </header>
+  <div class="song-body">
+    <div id="sheet-scroll" class="sheet-scroll">
+      <div id="page" class="page">
+        <div class="page-head">
+          <div id="page-title" class="page-title"></div>
+          <div class="page-sub"><span id="page-left"></span><span id="page-right"></span></div>
+        </div>
+        <div id="sheet" class="sheet">
+          <div id="hilite" class="hilite hidden"></div>
+          <div id="svg-host"></div>
+          <div id="playhead" class="playhead hidden"></div>
+        </div>
+        <div class="page-foot">Swingset · Sonder Technologies</div>
+      </div>
+    </div>
+    <aside id="panel" class="panel">
+      <section>
+        <h3>Arrangement</h3>
+        <label class="field">Style<select id="style"></select></label>
+        <div class="field">Tempo
+          <input id="tempo" type="range" min="40" max="240" step="1" aria-label="Tempo">
+          <label class="tempo-entry"><input id="tempo-num" type="number" inputmode="numeric" min="40" max="240" step="1"><span>bpm</span></label>
+        </div>
+        <div class="two">
+          <div class="field">Transpose
+            <div class="stepper"><button data-step="transpose:-1">−</button><output id="transpose-out">0</output><button data-step="transpose:1">+</button></div>
+            <span id="key-label" class="accent small"></span>
+          </div>
+          <div class="field">Choruses
+            <div class="stepper"><button data-step="choruses:-1">−</button><output id="choruses-out">3</output><button data-step="choruses:1">+</button></div>
+          </div>
+        </div>
+        <label class="field">Melody plays<select id="melody-mode"><option value="head">First and last chorus</option><option value="all">Every chorus</option></select></label>
+        <div class="checks">
+          <label class="toggle"><input type="checkbox" id="count-in"><span>Two-bar count-in</span></label>
+          <label class="toggle"><input type="checkbox" id="loop"><span>Loop</span></label>
+        </div>
+        <div class="loop-bars" id="loop-bars">
+          <label>From bar<input id="loop-from" type="number" inputmode="numeric" min="1" step="1"></label>
+          <label>to bar<input id="loop-to" type="number" inputmode="numeric" min="1" step="1"></label>
+        </div>
+      </section>
+      <section>
+        <h3>Mixer</h3>
+        <div id="mixer" class="mixer"></div>
+      </section>
+      <div class="panel-version">Swingset version 1.2.4-34e9b66-45d04f</div>
+    </aside>
+  </div>
+  <footer class="transport">
+    <button id="to-start" class="tbtn" title="Back to the start">⏮</button>
+    <button id="play" class="play" title="Play / pause"><span class="icon-play"></span></button>
+    <button id="stop" class="tbtn" title="Stop">■</button>
+    <input id="progress" type="range" min="0" max="1000" value="0">
+    <div id="time" class="time">0:00 / 0:00</div>
+  </footer>
+</div>
+
+<!-- the band -->
+<div id="band" class="sheet-modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <header><h2>The Band</h2><button id="band-close" class="btn primary">Done</button></header>
+    <div id="band-body" class="band-body"></div>
+  </div>
+</div>
+
+<!-- help -->
+<div id="help" class="sheet-modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card help-card">
+    <header><button id="help-back" class="btn help-back">‹ Topics</button><h2>Swingset Help</h2><button id="help-close" class="btn primary">Done</button></header>
+    <div class="help-body">
+      <nav class="help-nav">
+        <input id="help-search" type="search" placeholder="Search help" autocomplete="off" autocorrect="off" spellcheck="false">
+        <ul id="help-topics"></ul>
+      </nav>
+      <article id="help-page" class="help-page"></article>
+    </div>
+  </div>
+</div>
+
+<!-- the welcome tour -->
+<div id="tour" class="tour hidden">
+  <div id="tour-spot" class="tour-spot"></div>
+  <div id="tour-bubble" class="tour-bubble">
+    <div id="tour-count" class="tour-count"></div>
+    <div id="tour-title" class="tour-title"></div>
+    <div id="tour-text" class="tour-text"></div>
+    <div class="tour-row">
+      <button id="tour-skip" class="tour-link" title="Close the tour for now; it comes back next time">Skip tour</button>
+      <span class="grow"></span>
+      <span id="tour-extras"></span>
+      <button id="tour-back" class="btn">Back</button>
+      <button id="tour-next" class="btn primary">Next</button>
+    </div>
+    <button id="tour-never" class="tour-link" title="Close the tour and don't open it at start-up again (it stays in Help)">Don't show again</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="update" class="banner hidden" role="status">
+  <span>A new version of Swingset is ready.</span>
+  <button id="update-later" class="btn">Later</button>
+  <button id="update-go" class="btn primary">Update</button>
+</div>
+<div id="home-tip" class="banner hidden" role="status">
+  <span>Tip: tap <b>Share</b> then <b>Add to Home Screen</b>. Swingset then opens full screen and starts from the copy saved on this device, even offline.</span>
+  <button id="home-tip-ok" class="btn primary">OK</button>
+</div>
+<pre id="diag" class="diag hidden"></pre>
+<script type="module" src="app.js?v=1.2.4-34e9b66-45d04f"></script>
+</body>
+</html>
