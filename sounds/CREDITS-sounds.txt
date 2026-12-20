@@ -1,0 +1,6 @@
+Sound libraries
+
+GeneralUser GS by S. Christian Collins (see LICENSE-GeneralUser-GS.txt)
+YDP Grand Piano by FreePats (roberto@zenvoid.org), from Zenph Studios' Yamaha Disklavier Pro samples. License: CC BY 3.0.
+MuseScore General by S. Christian Collins, based on FluidR3 by Frank Wen. License: MIT.
+Salamander Grand Piano by Alexander Holm (SF2 by FreePats). License: CC BY 3.0.

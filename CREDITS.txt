@@ -1,0 +1,9 @@
+Swingset (web) - Sonder Technologies
+
+Built with:
+- Pyodide (Python in the browser), MPL-2.0 - https://pyodide.org
+- Verovio (music engraving), LGPL-3.0 - https://www.verovio.org (unmodified; source: https://github.com/rism-digital/verovio)
+- SpessaSynth (SoundFont synthesizer), Apache-2.0 - https://github.com/spessasus/spessasynth_lib
+- Petaluma music fonts (Steinberg), SIL OFL 1.1; MuseJazz Text (Torsten Hammerle, Abraham Lee), SIL OFL 1.1
+- GeneralUser GS (S. Christian Collins), see sounds/LICENSE-GeneralUser-GS.txt
+- MuseScore General (S. Christian Collins, based on FluidR3 by Frank Wen), MIT
